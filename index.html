@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta — Identidade Visual | Agência Ângelo × Casa das Embalagens</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lj: #E8601A;
+    --lj2: #F07A35;
+    --lj3: #C44D0E;
+    --dark: #0C0C10;
+    --dark2: #141418;
+    --dark3: #1C1C22;
+    --dark4: #24242C;
+    --light: #F7F6F2;
+    --light2: #EEECEA;
+    --light3: #E3E0DB;
+    --texto: #18181C;
+    --suave: #686672;
+    --tw: rgba(255,255,255,0.9);
+    --ts: rgba(255,255,255,0.42);
+    --td: rgba(255,255,255,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--light);
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(12,12,16,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lj); }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.32);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lj); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 120px 56px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Linhas circulares decorativas */
+  .hero-rings {
+    position: absolute;
+    top: 50%; right: -200px;
+    transform: translateY(-50%);
+    width: 700px; height: 700px;
+    pointer-events: none;
+  }
+
+  .hero-rings::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(232,96,26,0.08);
+  }
+
+  .hero-rings::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,96,26,0.12);
+    background: radial-gradient(ellipse at center, rgba(232,96,26,0.1) 0%, transparent 65%);
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: up 0.7s 0.1s forwards;
+  }
+
+  .hero-eyebrow span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .hero-eyebrow .sep {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--lj);
+    flex-shrink: 0;
+  }
+
+  .hero-eyebrow .hl { color: var(--lj); }
+
+  .hero-h1 {
+    font-size: clamp(46px, 8vw, 92px);
+    font-weight: 800;
+    line-height: 0.9;
+    color: white;
+    margin-bottom: 30px;
+    letter-spacing: -0.025em;
+    opacity: 0;
+    animation: up 0.7s 0.25s forwards;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    display: block;
+    font-size: 0.48em;
+    letter-spacing: 0em;
+    margin-bottom: 8px;
+  }
+
+  .hero-h1 .acc { color: var(--lj2); }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ts);
+    max-width: 440px;
+    line-height: 1.85;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: up 0.7s 0.4s forwards;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: up 0.7s 0.52s forwards;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 40px;
+  }
+  .pill .pi { font-size: 13px; }
+
+  .hero-meta {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 30px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: up 0.7s 0.64s forwards;
+  }
+
+  .hm {
+    padding-right: 36px;
+    margin-right: 36px;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .hm:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+  .hm label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+    margin-bottom: 4px;
+  }
+  .hm span { font-size: 14px; color: var(--tw); font-weight: 400; }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LAYOUT ── */
+  .sec { padding: 88px 56px; }
+  .sec-inner { max-width: 960px; margin: 0 auto; }
+  .sec-dark { background: var(--dark2); }
+  .sec-mid  { background: var(--light2); }
+  .divisor  { border: none; border-top: 1px solid var(--light3); }
+
+  /* ── HEADER ── */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .sh-n {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--lj);
+    background: rgba(232,96,26,0.07);
+    border: 1px solid rgba(232,96,26,0.18);
+    padding: 4px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .sh-t {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--texto);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .sec-dark .sh-t { color: white; }
+  .sec-dark .sh-n { background: rgba(232,96,26,0.14); border-color: rgba(232,96,26,0.3); }
+
+  /* ── O QUE INCLUI ── */
+  .incluso-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--suave);
+    max-width: 620px;
+    line-height: 1.85;
+    margin-bottom: 40px;
+  }
+
+  .incluso-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .inc-card {
+    background: white;
+    border: 1px solid var(--light3);
+    border-radius: 12px;
+    padding: 26px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .inc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.07); }
+
+  .inc-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: rgba(232,96,26,0.06);
+    border: 1px solid rgba(232,96,26,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .inc-txt h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .inc-txt p {
+    font-size: 12.5px;
+    color: var(--suave);
+    line-height: 1.65;
+  }
+
+  /* ── INVESTIMENTO ── */
+  .inv-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .inv-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lj3), var(--lj2));
+  }
+
+  .inv-plano {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lj);
+    margin-bottom: 10px;
+  }
+
+  .inv-nome {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .inv-valor {
+    font-size: 64px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .inv-valor sup {
+    font-size: 24px;
+    vertical-align: super;
+    color: var(--lj);
+    margin-right: 3px;
+    font-weight: 600;
+  }
+
+  .inv-ciclo {
+    font-size: 12px;
+    color: var(--ts);
+    margin-bottom: 32px;
+  }
+
+  .inv-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 32px;
+  }
+
+  .inv-ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.52);
+    line-height: 1.5;
+  }
+
+  .inv-ul li::before {
+    content: '✓';
+    color: var(--lj);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .inv-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(232,96,26,0.1);
+    border: 1px solid rgba(232,96,26,0.3);
+    color: var(--lj2);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .inv-cta:hover { background: rgba(232,96,26,0.2); border-color: rgba(232,96,26,0.5); }
+
+  /* Card de pagamento ao lado */
+  .pgto-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pgto-card {
+    background: var(--dark4);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 26px 28px;
+  }
+
+  .pgto-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lj);
+    margin-bottom: 10px;
+  }
+
+  .pgto-h {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .pgto-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .pgto-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pgto-n {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(232,96,26,0.1);
+    border: 1px solid rgba(232,96,26,0.25);
+    color: var(--lj);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pgto-step p {
+    font-size: 12.5px;
+    color: var(--ts);
+    line-height: 1.65;
+  }
+  .pgto-step p strong { color: var(--tw); font-weight: 600; }
+
+  .prazo-card {
+    background: rgba(232,96,26,0.06);
+    border: 1px solid rgba(232,96,26,0.16);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .prazo-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .prazo-txt label {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lj);
+    margin-bottom: 4px;
+  }
+
+  .prazo-txt span {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .prazo-txt p {
+    font-size: 12px;
+    color: var(--ts);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* ── PROCESSO ── */
+  .processo {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .processo::before {
+    content: '';
+    position: absolute;
+    left: 19px; top: 20px; bottom: 20px;
+    width: 1px;
+    background: var(--light3);
+  }
+
+  .proc-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 24px;
+    padding-bottom: 30px;
+  }
+
+  .proc-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--texto);
+    border: 2px solid rgba(232,96,26,0.3);
+    color: var(--lj);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .proc-body { padding-top: 8px; }
+
+  .proc-h {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 4px;
+  }
+
+  .proc-p {
+    font-size: 13.5px;
+    color: var(--suave);
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-sec {
+    background: var(--dark);
+    padding: 96px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-sec::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(232,96,26,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .cta-sec::after {
+    content: '';
+    position: absolute;
+    bottom: -160px; right: -80px;
+    width: 700px; height: 600px;
+    background: radial-gradient(ellipse, rgba(232,96,26,0.14) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .cta-h {
+    font-size: 42px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .cta-h em { font-style: italic; font-weight: 300; color: var(--lj2); }
+
+  .cta-p {
+    font-size: 14.5px;
+    font-weight: 300;
+    color: var(--ts);
+    line-height: 1.8;
+    max-width: 460px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--lj);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--lj2); transform: translateY(-2px); }
+
+  /* ── RODAPÉ ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 34px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .ft-logo { font-size: 14px; font-weight: 700; color: white; }
+  .ft-logo span { color: var(--lj); }
+
+  .ft-info {
+    font-size: 12px;
+    color: rgba(255,255,255,0.26);
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .sec, .cta-sec { padding: 80px 24px 60px; }
+    .hero { padding-top: 100px; }
+    .incluso-grid, .inv-wrap { grid-template-columns: 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hero-meta { gap: 20px; }
+    .hm { border-right: none; margin-right: 0; padding-right: 0; }
+    footer { padding: 28px 24px; }
+    .ft-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>Agência</span> Ângelo</a>
+  <ul class="nav-links">
+    <li><a href="#incluso">O que inclui</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#processo">Processo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-rings"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span>Agência Ângelo</span>
+      <div class="sep"></div>
+      <span class="hl">Casa das Embalagens</span>
+    </div>
+    <h1 class="hero-h1">
+      <em>Proposta de</em>
+      IDENTIDADE<br>
+      <span class="acc">VISUAL</span>
+    </h1>
+    <p class="hero-sub">Redesign completo da marca Casa das Embalagens — com logotipo, paleta, tipografia e manual de identidade visual.</p>
+
+    <div class="hero-pills">
+      <div class="pill"><span class="pi">🎨</span> Paleta de cores</div>
+      <div class="pill"><span class="pi">✒️</span> Tipografia</div>
+      <div class="pill"><span class="pi">⬡</span> Logotipo</div>
+      <div class="pill"><span class="pi">📖</span> Manual de identidade visual</div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hm"><label>Preparado para</label><span>Helena Cláudia</span></div>
+      <div class="hm"><label>Empresa</label><span>Casa das Embalagens</span></div>
+      <div class="hm"><label>Preparado por</label><span>Adson Ângelo</span></div>
+      <div class="hm"><label>Prazo</label><span>Até 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE INCLUI -->
+<section id="incluso" class="sec">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">01</span><h2 class="sh-t">O que está incluso</h2></div>
+    <p class="incluso-intro">Tudo que você precisa para ter uma marca sólida, profissional e consistente — do primeiro traço ao documento que vai guiar o uso correto da identidade em qualquer aplicação.</p>
+    <div class="incluso-grid">
+      <div class="inc-card">
+        <div class="inc-icon">⬡</div>
+        <div class="inc-txt">
+          <h4>Redesign do Logotipo</h4>
+          <p>Criação de um novo logotipo que representa a identidade da Casa das Embalagens com modernidade, clareza e personalidade.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">🎨</div>
+        <div class="inc-txt">
+          <h4>Definição da Paleta de Cores</h4>
+          <p>Seleção das cores primárias, secundárias e de apoio — com códigos HEX, RGB e CMYK para uso em digital e impresso.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">✒️</div>
+        <div class="inc-txt">
+          <h4>Definição de Tipografia</h4>
+          <p>Escolha das fontes que compõem a identidade da marca — títulos, textos e aplicações — com orientações de uso.</p>
+        </div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-icon">📖</div>
+        <div class="inc-txt">
+          <h4>Manual de Identidade Visual (MIV)</h4>
+          <p>Documento completo com todas as diretrizes da marca: logotipo, cores, tipografia, aplicações corretas e incorretas — o guia definitivo da identidade visual.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- INVESTIMENTO -->
+<section id="investimento" class="sec sec-dark">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">02</span><h2 class="sh-t">Investimento</h2></div>
+    <div class="inv-wrap">
+
+      <!-- Card principal -->
+      <div class="inv-card">
+        <div class="inv-plano">Pacote Identidade Visual Completa</div>
+        <div class="inv-nome">Redesign de Marca<br>+ Manual de Identidade Visual</div>
+        <div class="inv-valor"><sup>R$</sup>500</div>
+        <div class="inv-ciclo">pagamento único · entrega em até 7 dias</div>
+        <ul class="inv-ul">
+          <li>Redesign do logotipo</li>
+          <li>Definição da paleta de cores</li>
+          <li>Definição de tipografia</li>
+          <li>Manual de Identidade Visual (MIV)</li>
+          <li>Arquivos finais em todos os formatos (PNG, SVG, PDF)</li>
+        </ul>
+        <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Quero+seguir+com+a+proposta+de+Identidade+Visual+para+a+Casa+das+Embalagens+%28R%24+500%2C00%29." target="_blank" class="inv-cta">
+          💬 Quero começar
+        </a>
+      </div>
+
+      <!-- Pagamento + Prazo -->
+      <div class="pgto-stack">
+        <div class="pgto-card">
+          <div class="pgto-label">Forma de pagamento</div>
+          <div class="pgto-h">50% + 50%</div>
+          <div class="pgto-steps">
+            <div class="pgto-step">
+              <div class="pgto-n">1</div>
+              <p><strong>50% para iniciar</strong> — R$ 250,00 antes de começarmos o trabalho.</p>
+            </div>
+            <div class="pgto-step">
+              <div class="pgto-n">2</div>
+              <p><strong>50% na aprovação</strong> — R$ 250,00 após você aprovar a identidade final.</p>
+            </div>
+          </div>
+        </div>
+        <div class="prazo-card">
+          <div class="prazo-icon">⏱</div>
+          <div class="prazo-txt">
+            <label>Prazo de entrega</label>
+            <span>Até 7 dias</span>
+            <p>A partir da confirmação do primeiro pagamento.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" class="sec">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">03</span><h2 class="sh-t">Como funciona</h2></div>
+    <div class="processo">
+      <div class="proc-row">
+        <div class="proc-dot">01</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Pagamento inicial e briefing</h3>
+          <p class="proc-p">Com o primeiro pagamento confirmado (50%), realizamos uma conversa de briefing para entender a essência da Casa das Embalagens, o público, os concorrentes e as referências visuais.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">02</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Desenvolvimento da identidade</h3>
+          <p class="proc-p">Criação do logotipo, definição da paleta de cores e tipografia — tudo desenvolvido com base no briefing e na personalidade da marca.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">03</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Apresentação e ajustes</h3>
+          <p class="proc-p">Apresentação da proposta visual. Neste momento você pode solicitar ajustes para garantir que a identidade represente a marca da forma ideal.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">04</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Elaboração do Manual de Identidade Visual</h3>
+          <p class="proc-p">Com a identidade aprovada, é criado o Manual de Identidade Visual (MIV) — o documento que reúne todas as diretrizes de uso da marca.</p>
+        </div>
+      </div>
+      <div class="proc-row">
+        <div class="proc-dot">05</div>
+        <div class="proc-body">
+          <h3 class="proc-h">Aprovação final e entrega dos arquivos</h3>
+          <p class="proc-p">Após a aprovação de tudo, você realiza o pagamento final (50%) e recebe todos os arquivos em alta qualidade — PNG, SVG, PDF — prontos para uso em qualquer aplicação.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-h">Pronta para ter uma marca que<br><em>representa de verdade?</em></h2>
+      <p class="cta-p">Me chame no WhatsApp, tire suas dúvidas e já começamos assim que confirmar o primeiro pagamento.</p>
+    </div>
+    <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Tenho+interesse+na+proposta+de+Identidade+Visual+para+a+Casa+das+Embalagens." target="_blank" class="cta-btn">
+      💬 Falar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="ft-logo"><span>Agência</span> Ângelo</div>
+  <div class="ft-info">
+    Adson Ângelo · contato@agenciaangelo.com.br<br>
+    Proposta válida por 15 dias · Junho 2026
+  </div>
+</footer>
+
+</body>
+</html>
